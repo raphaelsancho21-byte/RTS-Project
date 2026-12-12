@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08111b">
+  <title>ISLAND COMMAND — RTS Project</title>
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+  <div class="vignette"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">IC</span><div><strong>ISLAND COMMAND</strong><small>STRATEGIC WARFARE NETWORK</small></div></div>
+    <div class="top-stats">
+      <div class="stat"><span class="stat-label">CRÉDITOS</span><b id="money">$ 2.500</b><small id="income">+120 / min</small></div>
+      <div class="stat"><span class="stat-label">ENERGIA</span><b id="power">120 MW</b><small>REDE ESTÁVEL</small></div>
+      <div class="stat"><span class="stat-label">POPULAÇÃO</span><b id="population">1.240</b><small>ILHA PRINCIPAL</small></div>
+    </div>
+    <div class="top-right"><span class="live-dot"></span><span>SIMULAÇÃO ATIVA</span><button id="soundToggle" class="icon-button" title="Som">♫</button></div>
+  </header>
+
+  <aside class="left-panel">
+    <div class="panel-kicker">CENTRO DE COMANDO</div>
+    <h1 id="islandName">Ilha Aurora</h1>
+    <div class="owner-line"><span class="owner-dot"></span><span id="islandOwner">SEU TERRITÓRIO</span><span class="status-pill">ONLINE</span></div>
+    <div class="section-title">VISÃO GERAL <span>01 / 05</span></div>
+    <div class="overview-grid">
+      <div><small>INTEGRIDADE</small><b id="health">100%</b><div class="meter"><i style="width:100%"></i></div></div>
+      <div><small>DEFESA</small><b id="defense">0</b><div class="meter"><i id="defenseMeter" style="width:4%"></i></div></div>
+    </div>
+    <div class="section-title">INSTALAÇÕES <span id="buildingCount">00</span></div>
+    <div id="buildingList" class="building-list"><div class="empty-state">Nenhuma instalação construída.<br>Desenvolva sua ilha para crescer.</div></div>
+    <div class="panel-footer"><span class="pulse"></span> DADOS ATUALIZADOS EM TEMPO REAL</div>
+  </aside>
+
+  <aside class="right-panel">
+    <div class="panel-kicker">GESTÃO TERRITORIAL</div>
+    <h2>Construções</h2>
+    <p class="panel-description">Invista na infraestrutura da ilha e prepare sua defesa.</p>
+    <div class="build-list">
+      <button class="build-card" data-build="mine"><span class="build-icon">⌁</span><span><b>Complexo de mineração</b><small>Gera créditos passivamente</small></span><strong>$650</strong></button>
+      <button class="build-card" data-build="power"><span class="build-icon">ϟ</span><span><b>Usina de energia</b><small>Aumenta a capacidade elétrica</small></span><strong>$500</strong></button>
+      <button class="build-card" data-build="radar"><span class="build-icon">◎</span><span><b>Radar costeiro</b><small>Detecta ameaças no oceano</small></span><strong>$800</strong></button>
+      <button class="build-card" data-build="missile"><span class="build-icon">↗</span><span><b>Lançador de mísseis</b><small>Defesa e ataque de longo alcance</small></span><strong>$1.200</strong></button>
+      <button class="build-card" data-build="aa"><span class="build-icon">⌖</span><span><b>Bateria antiaérea</b><small>Proteção contra ataques aéreos</small></span><strong>$950</strong></button>
+      <button class="build-card" data-build="factory"><span class="build-icon">▦</span><span><b>Fábrica militar</b><small>Desbloqueia produção militar</small></span><strong>$1.500</strong></button>
+    </div>
+    <div class="action-note" id="actionNote">SELECIONE UMA CONSTRUÇÃO PARA POSICIONÁ-LA.</div>
+  </aside>
+
+  <div class="map-tools">
+    <button id="zoomIn" title="Aproximar">＋</button><button id="zoomOut" title="Afastar">−</button><button id="resetCamera" title="Centralizar">⌖</button>
+  </div>
+  <div class="bottom-left"><span class="key-hint">BOTÃO ESQUERDO</span> Selecionar ilha <span class="separator">/</span> <span class="key-hint">ARRASTAR</span> Mover câmera <span class="separator">/</span> <span class="key-hint">SCROLL</span> Zoom</div>
+  <div class="bottom-center"><div class="island-tabs" id="islandTabs"><button class="active" data-island="0">01 <span>AURORA</span></button><button data-island="1">02 <span>BASTION</span></button><button data-island="2">03 <span>HAVEN</span></button><button data-island="3">04 <span>VANGUARD</span></button><button data-island="4">05 <span>OUTPOST</span></button></div></div>
+  <div class="toast" id="toast"></div>
+  <div class="loading-screen" id="loading"><div class="loader-mark">IC</div><b>ISLAND COMMAND</b><span>INICIALIZANDO TEATRO DE OPERAÇÕES</span><div class="loading-bar"><i></i></div></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
